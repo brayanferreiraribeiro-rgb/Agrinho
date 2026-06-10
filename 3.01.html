@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avicultura - Sistemas de Criação de Frango</title>
+    
+    <!-- CSS3: Estilo Visual Unificado -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: transparent;
+            color: #333;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        header {
+            background-color:transparent;
+            color: rgb(243, 232, 84);
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .config-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255,255,255,0.9);
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s, color 0.2s;
+            z-index: 2;
+        }
+
+        .config-btn:hover {
+            transform: translateY(-2px);
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .video-fundo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            background: #333;
+        }
+
+        .config-panel {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 220px;
+            background-color: rgba(255,255,255,0.95);
+            border: 1px solid #2e7d32;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+            z-index: 3;
+            display: none;
+        }
+
+        .config-panel.visible {
+            display: block;
+        }
+
+        .config-option {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2e7d32;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .config-option:last-child {
+            margin-bottom: 0;
+        }
+
+        .config-option:hover {
+            background-color: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        header p {
+            color: #fce041;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 30px 0 30px 30px;
+            padding: 0 20px;
+            background-color: rgba(255, 255, 255, 0);
+            border-radius: 8px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .conteudo-principal {
+            flex: 1;
+        }
+
+        .video-youtube {
+            flex: 0 0 550px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .video-youtube iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .tela {
+            display: none;
+        }
+
+        .tela-ativa {
+            display: block;
+        }
+
+        .artigo {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px hsl(0, 100%, 100%);
+            border-top: 4px solid #2e7d32;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: flutuacao 1.5s ease-in-out infinite;
+        }
+
+        .artigo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .link-topico {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .link-topico:hover {
+            text-decoration: underline;
+        }
+
+        .conteudo-detalhes {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .conteudo-detalhes h2 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e8f5e9;
+            padding-bottom: 10px;
+        }
+
+        .texto-arquivo {
+            white-space: pre-line;
+            font-size: 1.1rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .caixa-interativa {
+            background-color: #e8f5e9;
+            border-left: 5px solid #2e7d32;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        @keyframes flutuacao {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .btn {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+            font-weight: bold;
+            animation: flutuacao 2s ease-in-out infinite;
+        }
+
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-voltar {
+            background-color: #757575;
+        }
+
+        .btn-voltar:hover {
+            background-color: #424242;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #222;
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body> 
+
+    <img class="video-fundo" src="https://www.vencomaticgroup.com/hs-fs/hubfs/x-treck_7.-detail.jpg?width=1110&name=x-treck_7.-detail.jpg" alt="Sistema de Incubação com Galinhas">
+
+    <header>
+        <a href="#" id="configToggle" class="config-btn">⚙</a>
+        <h1>Portal da Avicultura</h1>
+        <p>O que acontece com o frango antes de ser consumido</p>
+        <div id="configPanel" class="config-panel">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <button id="btnFonte" class="config-option">Fonte de texto ▾</button>
+                <div id="fontControls" style="display:none;">
+                    <button id="btnAumentarTexto" class="config-option" style="width:44px;padding:6px;">+</button>
+                    <button id="btnDiminuirTexto" class="config-option" style="width:44px;padding:6px;">-</button>
+                </div>
+            </div>
+            <button id="btnLerPagina" class="config-option">Ler Página</button>
+        </div>
+    </header>
+    <main class="container">
+
+        <div class="conteudo-principal">
+            <!-- TELA 1: Painel Inicial (Lista de Tópicos) -->
+            <div id="tela-principal" class="tela tela-ativa">
+            <h2 style="margin-bottom: 20px; color: #ffffff;">Tipos de Criação de Frango</h2>
+            
+            <article class="artigo">
+                <a href="https://www.robustec.ind.br/blog/sistema-intensivo-na-avicultura-conheca-as-vantagens-e-melhores-praticas/?srsltid=AfmBOoogkAj33GqTt8AJfA3YYCdK2yjpkHQ0NqTKJDbLnTPjvOTfclLf" class="link-topico" target="_blank">1. Sistema Intensivo ➔</a>
+                <p>Confinamento comercial de alta eficiência. Clique para mais informações.</p>
+            </article>
+
+            <article class="artigo">
+                <a href="https://www.afe.com.br/artigos/o-que-e-sistema-semi-intensivo-de-criacao-de-frangos-caipiras?srsltid=AfmBOop7xz0-7oBnqhmIhQa6ZDiCp6l4_n0PBjW_EK7U8TpsWuB6eCI_" class="link-topico" target="_blank">2. Sistema Semi-intensivo ➔</a>
+                <p>Estilo caipira. Clique para mais informações.</p>
+            </article>
+
+            <article class="artigo">
+                <a href="https://www.google.com/search?q=oque+e+modo+avicultura+extensivo&rlz=1C1HKFL_pt-PTBR1215BR1215&sourceid=chrome&ie=UTF-8&aep=48&cud=0&qsubts=1779663220948&source=chrome.crn.obic&safe=active&ssui=on&udm=50&mstk=AUtExfCNW50NVkc0w1ZvrbW1RSJyqFdqXUbMkU4Vl4PJgaKei5h40yDWyXA1gMr6z2zuVIfyLCz0qxuTWTPanid737hu9Rv4z676_06SMGcnypp0PbuYmkvL_d1ottDgUjqz365mrLxEYC-Vk5trPR8AUW1O1e8n97zbkZRUgR8BzXOoHnZycj7GsGYyxk4UoTZoLSf_BlhUmRXmLmIqJI5E3BXsvYLpGICkVWipfzuM77a5WtDtKD09NDgCR3CLxyDj05oMh32kFpv55Q&csuir=1" class="link-topico" target="_blank">3. Sistema Extensivo ➔</a>
+                <p>Totalmente solto. Clique para mais informações.</p>
+            </article>
+
+            <section class="caixa-interativa">
+                <h3>Dica técnica de manejo e biosseguridade</h3>
+                <p style="margin-bottom: 10px;">Clique abaixo para ver um lembrete importante para o seu plantel.</p>
+                <button id="btn-conselho" class="btn">Ver Lembrete Técnico</button>
+            </section>
+        </div>
+
+        <!-- TELA 2: Visualização Dinâmica dos Detalhes (Buscando o arquivo real) -->
+        <div id="tela-detalhes" class="tela">
+            <div class="conteudo-detalhes">
+                <h2 id="detalhes-titulo">Título do Tópico</h2>
+                
+                <!-- O JavaScript vai injetar o texto do arquivo .txt aqui dentro -->
+                <div id="detalhes-texto" class="texto-arquivo">
+                    Carregando arquivo de texto...
+                </div>
+
+                <button class="btn btn-voltar" onclick="voltarParaInicio()">⬅ Voltar para a Lista</button>
+            </div>
+        </div>
+
+        </div>
+        </div>
+
+        <div class="video-youtube">
+            <h3 style="color: white; margin-bottom: 15px;">Educação Avícola</h3>
+            <iframe src="https://www.youtube.com/embed/EC70MKTkVg4" frameborder="0" allowfullscreen></iframe>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal Avicultura Tecnológica. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JAVASCRIPT: Requisição Fetch para ler arquivos locais -->
+    <script>
+        function voltarParaInicio() {
+            document.getElementById('tela-detalhes').classList.remove('tela-ativa');
+            document.getElementById('tela-principal').classList.add('tela-ativa');
+        }
+
+        const conselhostecnicos = [
+            "Mantenha o arco de desinfecção de veículos sempre ativo na entrada da granja.",
+            "Troque a água dos niples regularmente para evitar a formação de biofilme.",
+            "Controle rigorosamente a umidade e compactação da cama do galpão.",
+            "A vacinação em dia previne quebras severas e protege o plantel regional."
+        ];
+
+        document.getElementById('btn-conselho').addEventListener('click', function() {
+            const indiceAleatorio = Math.floor(Math.random() * conselhostecnicos.length);
+            alert("🚨 ALERTA TÉCNICO: " + conselhostecnicos[indiceAleatorio]);
+        });
+
+        const configToggle = document.getElementById('configToggle');
+        const configPanel = document.getElementById('configPanel');
+        const btnFonte = document.getElementById('btnFonte');
+        const fontControls = document.getElementById('fontControls');
+        const btnAumentarTexto = document.getElementById('btnAumentarTexto');
+        const btnDiminuirTexto = document.getElementById('btnDiminuirTexto');
+        const btnLerPagina = document.getElementById('btnLerPagina');
+
+        let textoTamanhoAtual = 16;
+
+        configToggle.addEventListener('click', function(event) {
+            event.preventDefault();
+            configPanel.classList.toggle('visible');
+            if (!configPanel.classList.contains('visible')) {
+                fontControls.style.display = 'none';
+            }
+        });
+
+        btnFonte.addEventListener('click', function(event) {
+            event.preventDefault();
+            fontControls.style.display = (fontControls.style.display === 'block') ? 'none' : 'block';
+        });
+
+        btnAumentarTexto.addEventListener('click', function() {
+            textoTamanhoAtual = Math.min(28, textoTamanhoAtual + 2);
+            document.body.style.fontSize = textoTamanhoAtual + 'px';
+        });
+
+        btnDiminuirTexto.addEventListener('click', function() {
+            textoTamanhoAtual = Math.max(12, textoTamanhoAtual - 2);
+            document.body.style.fontSize = textoTamanhoAtual + 'px';
+        });
+
+        let isSpeaking = false;
+        let isPaused = false;
+        let utterance = null;
+
+        btnLerPagina.addEventListener('click', function() {
+            const textoCompleto = document.body.innerText.replace(/\s+/g, ' ').trim();
+            if (!textoCompleto) {
+                alert('Não há texto disponível para leitura.');
+                return;
+            }
+            if (!('speechSynthesis' in window)) {
+                alert('Seu navegador não suporta leitura em voz alta.');
+                return;
+            }
+
+            if (!isSpeaking) {
+                // iniciar leitura
+                window.speechSynthesis.cancel();
+                utterance = new SpeechSynthesisUtterance(textoCompleto);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1;
+                utterance.pitch = 1;
+                utterance.onend = function() {
+                    isSpeaking = false;
+                    isPaused = false;
+                    utterance = null;
+                    btnLerPagina.innerText = 'Ler Página';
+                };
+                window.speechSynthesis.speak(utterance);
+                isSpeaking = true;
+                isPaused = false;
+                btnLerPagina.innerText = 'Pausar';
+            } else if (isSpeaking && !isPaused) {
+                // pausar
+                window.speechSynthesis.pause();
+                isPaused = true;
+                btnLerPagina.innerText = 'Continuar';
+            } else if (isSpeaking && isPaused) {
+                // continuar
+                window.speechSynthesis.resume();
+                isPaused = false;
+                btnLerPagina.innerText = 'Pausar';
+            }
+        });
+    </script>
+</body>
+</html>
+
